@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Winner – Account Deletion Request</title>
+  <meta name="description" content="Submit an MCQ Winner account deletion request for admin review.">
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#151d32; --text:#f4f7ff; --muted:#b8c2d9; --accent:#78a6ff; --line:#2b3857; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; padding:24px 14px; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#0b1020,#17264a); color:var(--text); font:16px/1.55 Arial, sans-serif; }
+    main { width:100%; max-width:560px; background:rgba(21,29,50,.97); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:0 18px 50px #0005; }
+    .brand { text-align:center; margin-bottom:20px; }
+    .logo { display:inline-flex; width:58px; height:58px; align-items:center; justify-content:center; border-radius:16px; background:#233d70; color:#fff; font-size:25px; font-weight:800; }
+    h1 { font-size:25px; line-height:1.2; margin:14px 0 8px; }
+    p { color:var(--muted); margin:10px 0; }
+    .notice { padding:13px 14px; border:1px solid #43557b; border-radius:12px; background:#101a30; margin:18px 0; }
+    label { display:block; font-weight:700; margin:17px 0 7px; }
+    input, textarea { width:100%; border:1px solid #425171; border-radius:10px; background:#0c1427; color:var(--text); padding:12px; font:inherit; }
+    textarea { min-height:90px; resize:vertical; }
+    .check { display:flex; align-items:flex-start; gap:10px; font-weight:400; color:var(--muted); }
+    .check input { width:18px; height:18px; margin-top:4px; flex-shrink:0; }
+    button, .link-button { display:inline-block; width:100%; border:0; border-radius:11px; padding:13px 16px; margin-top:18px; background:var(--accent); color:#071126; font-size:16px; font-weight:800; text-align:center; text-decoration:none; cursor:pointer; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .secondary { background:transparent; color:var(--text); border:1px solid #526487; }
+    #status { min-height:24px; margin-top:14px; overflow-wrap:anywhere; }
+    .small { font-size:13px; }
+    footer { text-align:center; margin-top:22px; font-size:13px; color:var(--muted); }
+    a { color:#a9c6ff; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">MCQ</div>
+    <h1>Request Account Deletion</h1>
+    <p>MCQ Winner</p>
+  </div>
+
+  <div class="notice">
+    <strong>Please read before submitting</strong>
+    <p>Submitting this form does not immediately delete your account. The MCQ Winner admin will review your request and verify it before taking any deletion action. You cannot delete your account directly from this page.</p>
+  </div>
+
+  <section id="signedOut" hidden>
+    <p>You need to sign in to verify which MCQ Winner account is making this request.</p>
+    <a class="link-button" href="./login.html">Go to MCQ Winner Login</a>
+  </section>
+
+  <form id="requestForm" hidden>
+    <label for="accountEmail">Account email / login ID</label>
+    <input id="accountEmail" type="text" readonly>
+
+    <label for="phone">Phone number used for the account (optional)</label>
+    <input id="phone" type="tel" inputmode="tel" maxlength="30" placeholder="Enter your account phone number">
+
+    <label for="reason">Reason (optional)</label>
+    <textarea id="reason" maxlength="500" placeholder="You can tell us why you want to delete your account."></textarea>
+
+    <label class="check">
+      <input id="confirm" type="checkbox" required>
+      <span>I am requesting deletion of my own MCQ Winner account. I understand that this is a request for admin review, not instant deletion.</span>
+    </label>
+
+    <button id="submitBtn" type="submit">Submit Deletion Request</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="small">Only submit this form if you want your MCQ Winner account reviewed for deletion. Do not include passwords or payment-card details.</p>
+  </form>
+
+  <footer>
+    <a href="./index.html">Back to MCQ Winner</a>
+  </footer>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+  // Reuses the existing MCQ Winner Firebase web app configuration.
+  const firebaseConfig = {
+    apiKey: "AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain: "mcq-winner.firebaseapp.com",
+    projectId: "mcq-winner",
+    storageBucket: "mcq-winner.firebasestorage.app",
+    messagingSenderId: "1022060912943",
+    appId: "1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId: "G-MBH3NZ728H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const signedOut = document.getElementById("signedOut");
+  const form = document.getElementById("requestForm");
+  const accountEmail = document.getElementById("accountEmail");
+  const phone = document.getElementById("phone");
+  const reason = document.getElementById("reason");
+  const confirmBox = document.getElementById("confirm");
+  const submitBtn = document.getElementById("submitBtn");
+  const status = document.getElementById("status");
+
+  let currentUser = null;
+  let submitting = false;
+
+  onAuthStateChanged(auth, user => {
+    currentUser = user;
+    signedOut.hidden = !!user;
+    form.hidden = !user;
+    if (user) {
+      accountEmail.value = user.email || "Signed-in MCQ Winner account";
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser || submitting) return;
+    if (!confirmBox.checked) {
+      status.textContent = "Please confirm that you are requesting deletion of your own account.";
+      return;
+    }
+
+    submitting = true;
+    submitBtn.disabled = true;
+    status.textContent = "Submitting your request…";
+
+    try {
+      await addDoc(collection(db, "accountDeletionRequests"), {
+        uid: currentUser.uid,
+        accountEmail: currentUser.email || null,
+        phone: phone.value.trim() || null,
+        reason: reason.value.trim() || null,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      status.textContent = "Your request was submitted. The MCQ Winner admin must review and verify it before deleting the account.";
+      form.reset();
+      accountEmail.value = currentUser.email || "Signed-in MCQ Winner account";
+      confirmBox.disabled = true;
+      phone.disabled = true;
+      reason.disabled = true;
+      submitBtn.textContent = "Request Submitted";
+    } catch (error) {
+      console.error("Deletion request submission failed:", error);
+      if (error.code === "permission-denied") {
+        status.textContent = "The request could not be saved because Firestore permissions do not yet allow account-deletion requests. No account was deleted. The admin must enable secure request submissions in Firestore rules.";
+      } else {
+        status.textContent = "We could not submit the request. Please check your internet connection and try again later. No account was deleted.";
+      }
+      submitBtn.disabled = false;
+    } finally {
+      submitting = false;
+    }
+  });
+</script>
+</body>
+</html>
