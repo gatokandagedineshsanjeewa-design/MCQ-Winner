@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ Winner - Rank List</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef4ff;
+    color:#172554;
+}
+
+.header{
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:25px 20px 30px;
+    border-radius:0 0 28px 28px;
+}
+
+.logo{font-size:45px}
+.header h1{margin:5px 0;font-size:28px}
+.header p{margin:8px 0 0;opacity:.9}
+
+.container{
+    width:94%;
+    max-width:700px;
+    margin:22px auto;
+}
+
+.back-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#1e3a8a;
+    font-size:17px;
+    font-weight:bold;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    cursor:pointer;
+    margin-bottom:18px;
+}
+
+.day-info{
+    background:white;
+    padding:16px;
+    margin-bottom:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    line-height:1.7;
+}
+
+.day-info strong{color:#1d4ed8}
+
+/* SUBJECT SELECTION */
+
+.subject-selection{
+    background:white;
+    padding:22px;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.selection-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.subject-btn{
+    width:100%;
+    padding:22px 15px;
+    border:none;
+    border-radius:15px;
+    margin:9px 0;
+    font-size:21px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+
+.chemistry-btn{
+    background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+}
+
+.physics-btn{
+    background:linear-gradient(135deg,#047857,#10b981);
+}
+
+.subject-btn small{
+    display:block;
+    font-size:13px;
+    font-weight:normal;
+    margin-top:7px;
+}
+
+/* RANK SECTION */
+
+.subject-box{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.subject-title{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.top-title{
+    background:#1e3a8a;
+    color:white;
+    padding:13px;
+    border-radius:12px;
+    text-align:center;
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.my-rank{
+    background:#eff6ff;
+    border:2px solid #bfdbfe;
+    border-radius:15px;
+    padding:16px;
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:15px;
+}
+
+.my-rank h3{margin:0 0 8px}
+
+.my-rank .rank-number{
+    font-size:30px;
+    font-weight:bold;
+    color:#1d4ed8;
+}
+
+.my-rank p{margin:7px 0}
+
+.my-notice{
+    background:#dcfce7;
+    border:2px solid #86efac;
+    color:#166534;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.rank-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#f8fafc;
+    padding:12px;
+    margin:8px 0;
+    border-radius:12px;
+}
+
+.my-row{
+    border:3px solid #2563eb;
+    background:#dbeafe;
+    box-shadow:0 3px 12px rgba(37,99,235,.18);
+}
+
+.rank-number{
+    width:42px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+
+.rank-name{
+    flex:1;
+    min-width:0;
+}
+
+.rank-name strong{
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.rank-name small{color:#64748b}
+
+.rank-score{
+    text-align:right;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.rank-time{
+    color:#475569;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.first{background:#fef3c7}
+.second{background:#f1f5f9}
+.third{background:#ffedd5}
+
+.motivation{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);
+    border:2px solid #bfdbfe;
+    border-radius:15px;
+    padding:16px;
+    text-align:center;
+    margin-top:15px;
+    line-height:1.7;
+}
+
+.motivation strong{color:#1d4ed8}
+
+.loading,.empty{
+    text-align:center;
+    padding:25px;
+    color:#64748b;
+    line-height:1.7;
+}
+
+.footer{
+    text-align:center;
+    padding:25px 10px;
+    color:#64748b;
+    font-size:14px;
+}
+
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">🏆</div>
+    <h1>MCQ WINNER</h1>
+    <p id="headerSubtitle">Rank List</p>
+</div>
+
+<div class="container">
+
+    <button class="back-btn"
+        onclick="window.location.href='index.html'">
+        ← Home
+    </button>
+
+    <div id="dayInfo" class="day-info">
+        ⏳ Rank List එක Load වෙමින්...
+    </div>
+
+    <!-- SUBJECT SELECTION -->
+
+    <div id="subjectSelection" class="subject-selection">
+
+        <div class="selection-title">
+            🏆 Select Your Subject
+            <br>
+            <small>ඔබට අවශ්‍ය Rank List එක තෝරන්න</small>
+        </div>
+
+        <button class="subject-btn chemistry-btn"
+            onclick="selectSubject('Chemistry')">
+            🧪 CHEMISTRY
+            <small>සම්පූර්ණ Chemistry Rank List</small>
+        </button>
+
+        <button class="subject-btn physics-btn"
+            onclick="selectSubject('Physics')">
+            ⚡ PHYSICS
+            <small>සම්පූර්ණ Physics Rank List</small>
+        </button>
+
+    </div>
+
+    <!-- RANK SECTION -->
+
+    <div id="rankingSection" class="subject-box hidden">
+
+        <div id="subjectTitle" class="subject-title"></div>
+
+        <div class="top-title">
+            🏆 TODAY'S COMPLETE RANK LIST
+        </div>
+
+        <div id="rankingList">
+            <div class="loading">Loading...</div>
+        </div>
+
+        <div id="myRank" class="my-rank">
+            <div class="loading">ඔබේ Rank එක බලමින්...</div>
+        </div>
+
+        <div id="motivation" class="motivation">
+            🌟 Keep Going!
+            <br>
+            Practice → Improve → Rise 🚀
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    MCQ Winner © 2026
+    <br>
+    එකතුවෙලා ගොඩයමු ❤️
+</div>
+
+<script type="module">
+
+// FIREBASE IMPORTS
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain: "mcq-winner.firebaseapp.com",
+    projectId: "mcq-winner",
+    storageBucket: "mcq-winner.firebasestorage.app",
+    messagingSenderId: "1022060912943",
+    appId: "1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId: "G-MBH3NZ728H"
+};
+
+
+// INITIALIZE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let isAuthenticated = false;
+
+
+// SRI LANKA DATE
+
+function getSriLankaTime() {
+
+    return new Date(
+        new Date().toLocaleString("en-US", {
+            timeZone: "Asia/Colombo"
+        })
+    );
+
+}
+
+function formatDate(date) {
+
+    const year = date.getFullYear();
+
+    const month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+        date.getDate()
+    ).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
+
+}
+
+function addDays(date, days) {
+
+    const result = new Date(date);
+
+    result.setDate(result.getDate() + days);
+
+    return result;
+
+}
+
+
+// ACTIVE RANK DATE
+
+function getRankDate() {
+
+    const now = getSriLankaTime();
+
+    if (now.getHours() < 5) {
+
+        return formatDate(addDays(now, -1));
+
+    }
+
+    return formatDate(now);
+
+}
+
+
+// DAY INFO
+
+function updateDayInfo() {
+
+    const now = getSriLankaTime();
+
+    const hour = now.getHours();
+
+    const rankDate = getRankDate();
+
+    const box = document.getElementById("dayInfo");
+
+    if (hour < 5) {
+
+        box.innerHTML =
+            "🌙 දැන් 5:00 AMට කලින්." +
+            "<br>🏆 පෙන්වන්නේ <strong>" +
+            rankDate +
+            "</strong> දවසේ Rank List එක.";
+
+    } else {
+
+        box.innerHTML =
+            "🌅 අද දවසේ Rank List එක." +
+            "<br>🏆 දිනය: <strong>" +
+            rankDate +
+            "</strong>";
+
+    }
+
+}
+
+
+// FORMAT TIME
+
+function formatTime(totalSeconds) {
+
+    if (
+        totalSeconds === undefined ||
+        totalSeconds === null ||
+        totalSeconds === ""
+    ) {
+        return "—";
+    }
+
+    const number = Number(totalSeconds);
+
+    if (!Number.isFinite(number) || number < 0) {
+        return "—";
+    }
+
+    const total = Math.floor(number);
+
+    const hours = Math.floor(total / 3600);
+
+    const minutes = Math.floor((total % 3600) / 60);
+
+    const seconds = total % 60;
+
+    if (hours > 0) {
+
+        return (
+            String(hours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0")
+        );
+
+    }
+
+    return (
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0")
+    );
+
+}
+
+
+// VALID TIME
+
+function hasValidTime(value) {
+
+    if (
+        value === undefined ||
+        value === null ||
+        value === ""
+    ) {
+        return false;
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number) && number >= 0;
+
+}
+
+
+// SORT RESULTS
+
+function sortResults(results) {
+
+    results.sort(function(a, b) {
+
+        const scoreA = Number(a.score) || 0;
+
+        const scoreB = Number(b.score) || 0;
+
+        // Higher score first
+
+        if (scoreA !== scoreB) {
+            return scoreB - scoreA;
+        }
+
+        // Same score: shorter time first
+
+        const validA = hasValidTime(a.timeTaken);
+
+        const validB = hasValidTime(b.timeTaken);
+
+        if (validA && validB) {
+
+            const timeA = Number(a.timeTaken);
+
+            const timeB = Number(b.timeTaken);
+
+            if (timeA !== timeB) {
+                return timeA - timeB;
+            }
+
+        }
+
+        if (validA && !validB) return -1;
+
+        if (!validA && validB) return 1;
+
+        return 0;
+
+    });
+
+    return results;
+
+}
+
+
+// AUTH CHECK
+
+onAuthStateChanged(auth, async function(user) {
+
+    if (!user) {
+
+        window.location.href = "./login.html";
+
+        return;
+
+    }
+
+    currentUser = user;
+
+    isAuthenticated = true;
+
+    updateDayInfo();
+
+});
+
+
+// SELECT SUBJECT
+
+window.selectSubject = async function(subject) {
+
+    if (!isAuthenticated || !currentUser) {
+        return;
+    }
+
+    document.getElementById("subjectSelection")
+        .classList.add("hidden");
+
+    document.getElementById("rankingSection")
+        .classList.remove("hidden");
+
+    document.getElementById("headerSubtitle")
+        .textContent = subject + " Rank List";
+
+    document.getElementById("subjectTitle")
+        .textContent =
+        subject === "Chemistry"
+        ? "🧪 Chemistry"
+        : "⚡ Physics";
+
+    document.getElementById("rankingList").innerHTML =
+        '<div class="loading">⏳ Rank List එක Load වෙමින්...</div>';
+
+    document.getElementById("myRank").innerHTML =
+        '<div class="loading">ඔබේ Rank එක බලමින්...</div>';
+
+    await loadRanking(subject);
+
+};
+
+
+// LOAD RANKING
+
+async function loadRanking(subject) {
+
+    const listElement =
+        document.getElementById("rankingList");
+
+    const myRankElement =
+        document.getElementById("myRank");
+
+    const motivationElement =
+        document.getElementById("motivation");
+
+    try {
+
+        // ACTIVE DATE
+
+        const rankDate = getRankDate();
+
+
+        // FIRESTORE QUERY
+
+        const q = query(
+
+            collection(db, "results"),
+
+            where("subject", "==", subject),
+
+            where("date", "==", rankDate)
+
+        );
+
+        const snapshot = await getDocs(q);
+
+        const results = [];
+
+        snapshot.forEach(function(docSnap) {
+
+            results.push({
+
+                id: docSnap.id,
+
+                ...docSnap.data()
+
+            });
+
+        });
+
+
+        // SORT
+
+        sortResults(results);
+
+
+        // COMPLETE RANK LIST
+        // NO TOP 20 LIMIT
+
+        if (results.length === 0) {
+
+            listElement.innerHTML = `
+
+                <div class="empty">
+
+                    📝 ${escapeHTML(rankDate)}
+                    දවසේ
+                    ${escapeHTML(subject)}
+                    Result තවම නැහැ.
+
+                    <br><br>
+
+                    පළමු Result එක Submit කළාම
+                    මෙතන Rank List එක පෙන්වයි.
+
+                </div>
+
+            `;
+
+        } else {
+
+            listElement.innerHTML = "";
+
+            results.forEach(function(item, index) {
+
+                const row = document.createElement("div");
+
+                row.className = "rank-row";
+
+                // CURRENT USER
+
+                const isMe =
+                    item.uid === currentUser.uid;
+
+                if (isMe) {
+
+                    row.classList.add("my-row");
+
+                }
+
+
+                // TOP THREE COLORS
+
+                if (index === 0) {
+
+                    row.classList.add("first");
+
+                } else if (index === 1) {
+
+                    row.classList.add("second");
+
+                } else if (index === 2) {
+
+                    row.classList.add("third");
+
+                }
+
+
+                // RANK ICON
+
+                const rankIcon =
+
+                    index === 0 ? "🥇" :
+
+                    index === 1 ? "🥈" :
+
+                    index === 2 ? "🥉" :
+
+                    (index + 1);
+
+
+                // STUDENT NAME
+
+                const studentName =
+                    item.name || "Student";
+
+
+                // TIME
+
+                const displayTime =
+                    formatTime(item.timeTaken);
+
+
+                // SCORE
+
+                const score =
+                    Number(item.score) || 0;
+
+
+                // ROW HTML
+
+                row.innerHTML = `
+
+                    <div class="rank-number">
+                        ${rankIcon}
+                    </div>
+
+                    <div class="rank-name">
+
+                        <strong>
+                            ${escapeHTML(studentName)}
+                            ${isMe ? " 👤 You" : ""}
+                        </strong>
+
+                        <small>
+                            Rank #${index + 1}
+                        </small>
+
+                    </div>
+
+                    <div class="rank-score">
+
+                        🏆 ${score}/25
+
+                        <div class="rank-time">
+                            ⏱️ ${displayTime}
+                        </div>
+
+                    </div>
+
+                `;
+
+                listElement.appendChild(row);
+
+            });
+
+        }
+
+
+        // FIND MY RANK
+
+        const myIndex = results.findIndex(function(item) {
+
+            return item.uid === currentUser.uid;
+
+        });
+
+
+        // NO RESULT
+
+        if (myIndex === -1) {
+
+            myRankElement.innerHTML = `
+
+                <h3>👤 ඔබේ ${escapeHTML(subject)} Rank</h3>
+
+                <p>
+                    ${escapeHTML(rankDate)}
+                    දවසේ ${escapeHTML(subject)}
+                    Test එක තවම කරලා නැහැ.
+                </p>
+
+            `;
+
+        } else {
+
+            const myResult = results[myIndex];
+
+            const myRank = myIndex + 1;
+
+            const myName = myResult.name || "Student";
+
+            const myScore = Number(myResult.score) || 0;
+
+            const myTime = formatTime(myResult.timeTaken);
+
+
+            myRankElement.innerHTML = `
+
+                ${myRank <= 20 ? `
+
+                    <div class="my-notice">
+                        🎉 You are in TODAY'S TOP 20!
+                    </div>
+
+                ` : ""}
+
+                <h3>
+                    👤 ඔබේ ${escapeHTML(subject)} Rank
+                </h3>
+
+                <div class="rank-number">
+                    #${myRank}
+                </div>
+
+                <p>
+                    👤 Name:
+                    <b>${escapeHTML(myName)}</b>
+                </p>
+
+                <p>
+                    🏆 Score:
+                    <b>${myScore}/25</b>
+                </p>
+
+                <p>
+                    ⏱️ Time:
+                    <b>${myTime}</b>
+                </p>
+
+                ${myRank > 20 ? `
+
+                    <p>
+                        📈 තව Practice කරලා ඉදිරියට යමු!
+                    </p>
+
+                ` : ""}
+
+            `;
+
+        }
+
+
+        // MOTIVATION
+
+        motivationElement.innerHTML = `
+
+            🌟 <strong>Keep Going!</strong>
+
+            <br>
+
+            අද score එකට වඩා වැදගත් වෙන්නේ
+            ඊළඟ දවසේ තවත් improve වෙන එක.
+
+            <br>
+
+            <strong>
+                Practice → Improve → Rise 🚀
+            </strong>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        console.error(subject + " ranking error:", error);
+
+        listElement.innerHTML = `
+
+            <div class="empty">
+
+                ⚠️ ${escapeHTML(subject)}
+                Rank List එක Load කරන්න බැරි වුණා.
+
+                <br><br>
+
+                ${escapeHTML(error.message || "Unknown error")}
+
+            </div>
+
+        `;
+
+        myRankElement.innerHTML = `
+
+            <p>⚠️ ඔබේ Rank එකත් ලබාගන්න බැරි වුණා.</p>
+
+        `;
+
+        motivationElement.innerHTML = `
+            🌟 Rank List එක නැවත Load කරලා බලන්න.
+        `;
+
+    }
+
+}
+
+
+// ESCAPE HTML
+
+function escapeHTML(value) {
+
+    const div = document.createElement("div");
+
+    div.textContent = String(value ?? "");
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
