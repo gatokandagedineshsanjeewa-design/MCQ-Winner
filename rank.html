@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ Winner - Rank Management</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef4ff;
+    color:#172554;
+}
+
+.header{
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:25px 20px 30px;
+    border-radius:0 0 28px 28px;
+}
+
+.logo{font-size:45px}
+.header h1{margin:5px 0;font-size:28px}
+.header p{margin:8px 0 0;opacity:.9}
+
+.container{
+    width:94%;
+    max-width:700px;
+    margin:22px auto;
+}
+
+.back-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#1e3a8a;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:18px;
+}
+
+.day-info{
+    background:white;
+    padding:16px;
+    margin-bottom:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    line-height:1.7;
+}
+
+.day-info strong{color:#1d4ed8}
+
+.subject-selection{
+    background:white;
+    padding:22px;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.selection-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.subject-btn{
+    width:100%;
+    padding:22px 15px;
+    border:none;
+    border-radius:15px;
+    margin:9px 0;
+    font-size:21px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+}
+
+.chemistry-btn{
+    background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+}
+
+.physics-btn{
+    background:linear-gradient(135deg,#047857,#10b981);
+}
+
+.subject-btn small{
+    display:block;
+    font-size:13px;
+    font-weight:normal;
+    margin-top:7px;
+}
+
+.subject-box{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.subject-title{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.top-title{
+    background:#1e3a8a;
+    color:white;
+    padding:13px;
+    border-radius:12px;
+    text-align:center;
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.rank-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#f8fafc;
+    padding:12px;
+    margin:9px 0;
+    border-radius:12px;
+    flex-wrap:wrap;
+}
+
+.rank-number{
+    width:38px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+
+.rank-name{
+    flex:1;
+    min-width:100px;
+}
+
+.rank-name strong{
+    display:block;
+    overflow-wrap:anywhere;
+}
+
+.rank-name small{
+    display:block;
+    color:#64748b;
+    margin-top:5px;
+}
+
+.rank-score{
+    text-align:right;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.rank-time{
+    color:#475569;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.first{background:#fef3c7}
+.second{background:#f1f5f9}
+.third{background:#ffedd5}
+
+.best-result{
+    display:inline-block;
+    background:#dcfce7;
+    color:#166534;
+    padding:5px 8px;
+    border-radius:7px;
+    font-size:11px;
+    margin-top:6px;
+    font-weight:bold;
+}
+
+.duplicate-result{
+    display:inline-block;
+    background:#fee2e2;
+    color:#991b1b;
+    padding:5px 8px;
+    border-radius:7px;
+    font-size:11px;
+    margin-top:6px;
+    font-weight:bold;
+}
+
+.delete-btn{
+    width:100%;
+    border:none;
+    background:#dc2626;
+    color:white;
+    padding:10px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.delete-btn:disabled{
+    background:#94a3b8;
+    cursor:not-allowed;
+}
+
+.loading,.empty{
+    text-align:center;
+    padding:25px;
+    color:#64748b;
+    line-height:1.7;
+}
+
+.my-rank{
+    background:#eff6ff;
+    border:2px solid #bfdbfe;
+    border-radius:15px;
+    padding:16px;
+    text-align:center;
+    margin-top:20px;
+}
+
+.footer{
+    text-align:center;
+    padding:25px 10px;
+    color:#64748b;
+    font-size:14px;
+}
+
+.hidden{display:none!important}
+
+.refresh-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:11px;
+    background:#1d4ed8;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:15px;
+}
+
+.summary{
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    padding:13px;
+    border-radius:12px;
+    margin-bottom:15px;
+    line-height:1.7;
+    text-align:center;
+}
+
+.error-box{
+    color:#991b1b;
+    background:#fee2e2;
+    padding:13px;
+    border-radius:10px;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">🏆</div>
+    <h1>MCQ WINNER</h1>
+    <p id="headerSubtitle">Rank Management</p>
+</div>
+
+<div class="container">
+
+    <button class="back-btn"
+        onclick="window.location.href='index.html'">
+        ← Home
+    </button>
+
+    <div id="dayInfo" class="day-info">
+        ⏳ Loading...
+    </div>
+
+    <div id="subjectSelection" class="subject-selection">
+
+        <div class="selection-title">
+            🏆 Rank Management
+            <br>
+            <small>විෂය තෝරන්න</small>
+        </div>
+
+        <button class="subject-btn chemistry-btn"
+            onclick="selectSubject('Chemistry')">
+            🧪 CHEMISTRY
+            <small>Manage Chemistry Results</small>
+        </button>
+
+        <button class="subject-btn physics-btn"
+            onclick="selectSubject('Physics')">
+            ⚡ PHYSICS
+            <small>Manage Physics Results</small>
+        </button>
+
+    </div>
+
+    <div id="rankingSection" class="subject-box hidden">
+
+        <div id="subjectTitle" class="subject-title"></div>
+
+        <div class="top-title">
+            🏆 TODAY'S COMPLETE RANK LIST
+        </div>
+
+        <button class="refresh-btn" onclick="refreshRanking()">
+            🔄 Refresh Rank List
+        </button>
+
+        <div id="summary" class="summary"></div>
+
+        <div id="rankingList">
+            <div class="loading">Loading...</div>
+        </div>
+
+        <div id="myRank" class="my-rank">
+            Rank Management
+        </div>
+
+        <button class="back-btn" onclick="backToSubjects()">
+            ← Back to Subjects
+        </button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    MCQ Winner © 2026
+    <br>
+    එකතුවෙලා ගොඩයමු ❤️
+</div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    query,
+    where,
+    deleteDoc,
+    doc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain: "mcq-winner.firebaseapp.com",
+    projectId: "mcq-winner",
+    storageBucket: "mcq-winner.firebasestorage.app",
+    messagingSenderId: "1022060912943",
+    appId: "1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId: "G-MBH3NZ728H"
+};
+
+
+// INITIALIZE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let isAuthenticated = false;
+let selectedSubject = null;
+let currentResults = [];
+let isDeleting = false;
+
+
+// SRI LANKA TIME
+
+function getSriLankaTime(){
+
+    return new Date(
+        new Date().toLocaleString("en-US",{
+            timeZone:"Asia/Colombo"
+        })
+    );
+
+}
+
+function formatDate(date){
+
+    const year = date.getFullYear();
+
+    const month = String(
+        date.getMonth()+1
+    ).padStart(2,"0");
+
+    const day = String(
+        date.getDate()
+    ).padStart(2,"0");
+
+    return year+"-"+month+"-"+day;
+
+}
+
+function addDays(date,days){
+
+    const result = new Date(date);
+
+    result.setDate(result.getDate()+days);
+
+    return result;
+
+}
+
+function getRankDate(){
+
+    const now = getSriLankaTime();
+
+    if(now.getHours()<5){
+
+        return formatDate(addDays(now,-1));
+
+    }
+
+    return formatDate(now);
+
+}
+
+
+// DAY INFO
+
+function updateDayInfo(){
+
+    const date = getRankDate();
+
+    document.getElementById("dayInfo").innerHTML =
+        "🏆 Rank Date: <strong>"+
+        escapeHTML(date)+
+        "</strong>";
+
+}
+
+
+// TIME
+
+function hasValidTime(value){
+
+    if(
+        value===undefined ||
+        value===null ||
+        value===""
+    ){
+        return false;
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number) && number>=0;
+
+}
+
+function formatTime(value){
+
+    if(!hasValidTime(value)){
+        return "—";
+    }
+
+    const total = Math.floor(Number(value));
+
+    const hours = Math.floor(total/3600);
+
+    const minutes = Math.floor((total%3600)/60);
+
+    const seconds = total%60;
+
+    if(hours>0){
+
+        return (
+            String(hours).padStart(2,"0")+":"+
+            String(minutes).padStart(2,"0")+":"+
+            String(seconds).padStart(2,"0")
+        );
+
+    }
+
+    return (
+        String(minutes).padStart(2,"0")+":"+
+        String(seconds).padStart(2,"0")
+    );
+
+}
+
+
+// SORT
+
+function sortResults(results){
+
+    results.sort(function(a,b){
+
+        const scoreA = Number(a.score)||0;
+        const scoreB = Number(b.score)||0;
+
+        if(scoreA!==scoreB){
+            return scoreB-scoreA;
+        }
+
+        const validA = hasValidTime(a.timeTaken);
+        const validB = hasValidTime(b.timeTaken);
+
+        if(validA && validB){
+
+            const timeA = Number(a.timeTaken);
+            const timeB = Number(b.timeTaken);
+
+            if(timeA!==timeB){
+                return timeA-timeB;
+            }
+
+        }
+
+        if(validA && !validB) return -1;
+
+        if(!validA && validB) return 1;
+
+        return 0;
+
+    });
+
+    return results;
+
+}
+
+
+// AUTH
+
+onAuthStateChanged(auth,function(user){
+
+    if(!user){
+
+        window.location.href="./login.html";
+
+        return;
+
+    }
+
+    currentUser=user;
+    isAuthenticated=true;
+
+    updateDayInfo();
+
+});
+
+
+// SELECT SUBJECT
+
+window.selectSubject = async function(subject){
+
+    if(!isAuthenticated || !currentUser){
+        alert("Login වෙන්න.");
+        return;
+    }
+
+    selectedSubject=subject;
+
+    document.getElementById("subjectSelection")
+        .classList.add("hidden");
+
+    document.getElementById("rankingSection")
+        .classList.remove("hidden");
+
+    document.getElementById("headerSubtitle")
+        .textContent=subject+" Rank Management";
+
+    document.getElementById("subjectTitle")
+        .textContent=
+        subject==="Chemistry"
+        ? "🧪 Chemistry"
+        : "⚡ Physics";
+
+    await loadRanking();
+
+};
+
+
+// BACK
+
+window.backToSubjects=function(){
+
+    selectedSubject=null;
+
+    document.getElementById("rankingSection")
+        .classList.add("hidden");
+
+    document.getElementById("subjectSelection")
+        .classList.remove("hidden");
+
+    document.getElementById("headerSubtitle")
+        .textContent="Rank Management";
+
+};
+
+
+// REFRESH
+
+window.refreshRanking=async function(){
+
+    if(!selectedSubject || !isAuthenticated){
+        return;
+    }
+
+    await loadRanking();
+
+};
+
+
+// LOAD RANKING
+
+async function loadRanking(){
+
+    if(!selectedSubject || !isAuthenticated){
+        return;
+    }
+
+    const listElement =
+        document.getElementById("rankingList");
+
+    const summaryElement =
+        document.getElementById("summary");
+
+    const myRankElement =
+        document.getElementById("myRank");
+
+    listElement.innerHTML =
+        '<div class="loading">⏳ Loading Results...</div>';
+
+    summaryElement.innerHTML="";
+
+    myRankElement.innerHTML="";
+
+
+    try{
+
+        const rankDate=getRankDate();
+
+        const q=query(
+
+            collection(db,"results"),
+
+            where("subject","==",selectedSubject),
+
+            where("date","==",rankDate)
+
+        );
+
+        const snapshot=await getDocs(q);
+
+        const results=[];
+
+        snapshot.forEach(function(docSnap){
+
+            results.push({
+
+                id:docSnap.id,
+
+                ...docSnap.data()
+
+            });
+
+        });
+
+
+        sortResults(results);
+
+        currentResults=results;
+
+
+        // FIND BEST RESULT FOR EACH UID
+
+        const bestByUID=new Map();
+
+        results.forEach(function(item){
+
+            if(!item.uid){
+                return;
+            }
+
+            if(!bestByUID.has(item.uid)){
+
+                bestByUID.set(item.uid,item.id);
+
+            }
+
+        });
+
+
+        // DUPLICATE COUNT
+
+        const duplicateCount =
+            results.filter(function(item){
+
+                if(!item.uid){
+                    return false;
+                }
+
+                return bestByUID.get(item.uid)!==item.id;
+
+            }).length;
+
+
+        summaryElement.innerHTML=`
+
+            📊 Total Results:
+            <strong>${results.length}</strong>
+
+            <br>
+
+            🔁 Duplicate Results:
+            <strong>${duplicateCount}</strong>
+
+            <br>
+
+            🗑️ Delete කළ හැක්කේ Duplicate Results පමණයි.
+
+        `;
+
+
+        if(results.length===0){
+
+            listElement.innerHTML=`
+
+                <div class="empty">
+
+                    📝 අද දවසේ Results තවම නැහැ.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        listElement.innerHTML="";
+
+
+        // DISPLAY ALL RESULTS
+
+        results.forEach(function(item,index){
+
+            const row=document.createElement("div");
+
+            row.className="rank-row";
+
+            if(index===0){
+                row.classList.add("first");
+            }
+            else if(index===1){
+                row.classList.add("second");
+            }
+            else if(index===2){
+                row.classList.add("third");
+            }
+
+
+            const studentName=item.name||"Student";
+
+            const score=Number(item.score)||0;
+
+            const time=formatTime(item.timeTaken);
+
+
+            // BEST RESULT CHECK
+
+            const isBest =
+
+                item.uid
+                ? bestByUID.get(item.uid)===item.id
+                : true;
+
+
+            const isDuplicate=!isBest;
+
+
+            const rankIcon=
+
+                index===0?"🥇":
+
+                index===1?"🥈":
+
+                index===2?"🥉":
+
+                (index+1);
+
+
+            const statusHTML=isBest
+
+                ? `<span class="best-result">
+                    ⭐ BEST RESULT - KEEP
+                   </span>`
+
+                : `<span class="duplicate-result">
+                    🔁 DUPLICATE RESULT
+                   </span>`;
+
+
+            const deleteHTML=isDuplicate
+
+                ? `<button class="delete-btn"
+                    data-id="${escapeHTML(item.id)}">
+                    🗑️ Delete Duplicate Result
+                   </button>`
+
+                : `<button class="delete-btn" disabled>
+                    🔒 Best Result - Cannot Delete Here
+                   </button>`;
+
+
+            row.innerHTML=`
+
+                <div class="rank-number">
+                    ${rankIcon}
+                </div>
+
+                <div class="rank-name">
+
+                    <strong>
+                        ${escapeHTML(studentName)}
+                    </strong>
+
+                    <small>
+                        Rank #${index+1}
+                    </small>
+
+                    ${statusHTML}
+
+                </div>
+
+                <div class="rank-score">
+
+                    🏆 ${score}/25
+
+                    <div class="rank-time">
+                        ⏱️ ${time}
+                    </div>
+
+                </div>
+
+                ${deleteHTML}
+
+            `;
+
+
+            const deleteButton =
+                row.querySelector(".delete-btn");
+
+            if(isDuplicate){
+
+                deleteButton.addEventListener(
+                    "click",
+                    function(){
+
+                        deleteResult(
+                            item.id,
+                            studentName,
+                            score
+                        );
+
+                    }
+                );
+
+            }
+
+            listElement.appendChild(row);
+
+        });
+
+
+        // MY RANK
+
+        const myIndex=results.findIndex(function(item){
+
+            return item.uid===currentUser.uid;
+
+        });
+
+
+        if(myIndex===-1){
+
+            myRankElement.innerHTML=`
+
+                <h3>👤 My Rank</h3>
+
+                අද දවසේ ඔබේ Result එකක් නැහැ.
+
+            `;
+
+        }
+        else{
+
+            const mine=results[myIndex];
+
+            myRankElement.innerHTML=`
+
+                <h3>👤 My Rank</h3>
+
+                <div class="rank-number">
+                    #${myIndex+1}
+                </div>
+
+                <p>
+                    Name:
+                    <strong>
+                        ${escapeHTML(mine.name||"Student")}
+                    </strong>
+                </p>
+
+                <p>
+                    Score:
+                    <strong>
+                        ${Number(mine.score)||0}/25
+                    </strong>
+                </p>
+
+                <p>
+                    Time:
+                    <strong>
+                        ${formatTime(mine.timeTaken)}
+                    </strong>
+                </p>
+
+            `;
+
+        }
+
+    }
+    catch(error){
+
+        console.error("Ranking error:",error);
+
+        listElement.innerHTML=`
+
+            <div class="error-box">
+
+                ⚠️ Rank List Load Error.
+
+                <br><br>
+
+                ${escapeHTML(error.message)}
+
+            </div>
+
+        `;
+
+        summaryElement.innerHTML="";
+
+        myRankElement.innerHTML="";
+
+    }
+
+}
+
+
+// DELETE RESULT
+
+async function deleteResult(id,name,score){
+
+    if(isDeleting){
+        return;
+    }
+
+    const confirmDelete=confirm(
+
+        "මෙම Duplicate Result එක Delete කරන්නද?\n\n"+
+
+        "Student: "+name+"\n"+
+
+        "Score: "+score+"/25\n\n"+
+
+        "මෙම ක්‍රියාව නැවත Undo කරන්න බැහැ."
+
+    );
+
+    if(!confirmDelete){
+        return;
+    }
+
+    isDeleting=true;
+
+    try{
+
+        await deleteDoc(
+            doc(db,"results",id)
+        );
+
+        alert(
+            "✅ Duplicate Result එක සාර්ථකව Delete කළා."
+        );
+
+        await loadRanking();
+
+    }
+    catch(error){
+
+        console.error("Delete error:",error);
+
+        alert(
+
+            "❌ Result එක Delete කරන්න බැරි වුණා.\n\n"+
+
+            error.message+"\n\n"+
+
+            "Firestore Rules වල Delete Permission තිබේදැයි බලන්න."
+
+        );
+
+    }
+    finally{
+
+        isDeleting=false;
+
+    }
+
+}
+
+
+// ESCAPE HTML
+
+function escapeHTML(value){
+
+    const div=document.createElement("div");
+
+    div.textContent=String(value??"");
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
